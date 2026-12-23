@@ -1,8 +1,14 @@
 -- 1. ROLE
 CREATE TABLE role (
                       name VARCHAR(12) PRIMARY KEY,
-                      description TEXT
+                      description TEXT,
+                      CONSTRAINT chk_role_name CHECK (name IN ('ADMIN', 'PRACTITIONER', 'PATIENT'))
 );
+
+INSERT INTO role (name, description) VALUES
+    ('ADMIN', 'Can grant or revoke roles for other users.'),
+    ('PRACTITIONER', 'A healthcare professional using practitioner functionality.'),
+    ('PATIENT', 'A person represented as a patient in the system.');
 
 -- 2. USER (Google OAuth + common FHIR profile data)
 CREATE TABLE "user" (
