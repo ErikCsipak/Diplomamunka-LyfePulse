@@ -6,7 +6,7 @@ LyfePulse
 **Author:** *Csipak Erik, EF4ZP0*
 
 An ionic, quarkus project to monitor blood tests, and generate statistics and AI suggestions for users.
-Involving standardized healthcare data formats (FHIR) the system is prepared to integrate with other healthcare systems and to provide an efficient way to manage healthcare data.
+Involving standardized healthcare data formats (FHIR v5.0.0) the system is prepared to integrate with other healthcare systems and to provide an efficient way to manage healthcare data.
 
 ## Environmental Setup
 

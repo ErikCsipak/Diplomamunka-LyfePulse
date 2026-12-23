@@ -82,5 +82,5 @@ Roles: [Data_Structure.md](data/Data_Structure.md)
 The application uses **Google services** and basic auth for authentication (“Who is the user?”). And **the backend
 handles authorization**  (“What can the user do?”).
 
-The application complies with the FHIR standard and uses the Observation resource to store bloodtests.
+The application complies with the FHIR v5.0.0 standard and uses the Observation resource to store bloodtests.
 
