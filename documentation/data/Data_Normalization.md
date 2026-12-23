@@ -7,38 +7,60 @@ It involves structuring the data in such a way that it can be easily accessed an
 
 Derived directly from [ER.drawio](ER.drawio).
 
-```text
-ROLE(_role_name_, description)
-has(_role_name_, _hc_id_)
-USER(_hc_id_, first_name, last_name, date_of_birth, gender, email, height, weight)
-isa(_medical_license_id_, _hc_id_)
-DOCTOR(_medical_license_id_ (UNIQUE))
-has(_report_id_, _hc_id_)
-has_patient(_hc_id_, _medical_license_id_, status, requested_at, responded_at)
-requests(_hc_id_, _medical_license_id_)
-DOCTOR_REGISTRATION (_medical_license_id_, status, reviewed_by_hc_id, requested_at, responded_at)
-DIAGNOSTIC_REPORT(_report_id_, status, effective_at, uploaded_at, category, conclusion, code (CBC only))
-has(_observation_id_, _report_id_)
-OBSERVATION_SPEC(_loinc_code_, reference_range_low, reference_range_high, unit)
-has(_observation_id_, _loinc_code_)
-OBSERVATION (_observation_id_, loinc_code, value)   
-```
+>**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective_at, uploaded_at, conclusion)
+>
+>***diagnostic_report_has_observation***(<ins>diagnostic_report.id</ins>, <ins>observation.id</ins>)
+> 
+>**observation**(<ins>id</ins>, value)
+>
+>***observation_has_observation_spec***(<ins>observation.id</ins>, <ins>observation_spec.loinc_code</ins>)
+>
+>**observation_spec**(<ins>loinc_code</ins>, unit, reference_range_low, reference_range_high)
+>
+>**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name)
+>
+>***user_has_role***(<ins>user.email</ins>, <ins>role.name</ins>)
+>
+>***user_isa_patient***(<ins>user.email</ins>, <ins>patient.identifier</ins>)
+>
+>***user_isa_practitioner***(<ins>user.email</ins>, <ins>practitioner.qualification_identifier</ins>)
+>
+>**role**(<ins>name</ins>, description)
+>
+>**patient**(<ins>identifier</ins>)
+>
+>***patient_has_diagnostic_report***(<ins>patient.identifier</ins>, <ins>diagnostic_report.id</ins>)
+>
+>***practitioner_has_patient_patient***(<ins>practitioner.qualification_identifier</ins>, <ins>patient.identifier</ins>, status, requested_at, responded_at)
+>
+>**practitioner**(<ins>qualification_identifier</ins>, active)
+>
+>***practitioner_requests_practitioner_registration***(<ins>qualification_identifier</ins>, <ins>request_no</ins>)
+>
+>**practitioner_registration**(<ins>request_no</ins>, status, requested_at, responded_at, (FK, nullable) reviewed_by_user_email)
 
 ## 1st Normal Form (1NF)
 
 - Every table has a primary key (PK).
 - All attributes are atomic (indivisible) values — meaning there are no repeating groups, lists, or nested records within a single cell.
 
-```text
-ROLE(_role_name_, description)
-USER(_hc_id_, first_name, last_name, date_of_birth, gender, email, height, weight, ROLE.role_name (FK → ROLE))
-DOCTOR(_USER.hc_id_ (PK, FK → USER), _medical_license_id_ (UNIQUE))
-DOCTOR_PATIENT(_patient_hc_id_ (PK, FK -> USER), _doctor_medical_license_id_ (PK, FK -> DOCTOR), status, requested_at, responded_at)
-DOCTOR_REGISTRATION (_DOCTOR.medical_license_id_ (FK -> DOCTOR), status, reviewed_by_hc_id (FK -> USER), requested_at, responded_at)
-DIAGNOSTIC_REPORT(_report_id_, _hc_id_ (FK → USER), status, effective_at, uploaded_at, category, conclusion, code (CBC only))
-OBSERVATION_SPEC(_loinc_code_, reference_range_low, reference_range_high, unit)
-OBSERVATION (_observation_id_, report_id (FK → DIAGNOSTIC_REPORT), loinc_code (FK → OBSERVATION_SPEC), value)   
-```
+>**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective_at, uploaded_at, conclusion, (FK, not null) patient_identifier)
+>
+>**observation**(<ins>id</ins>, value, (FK) diagnostic_report_id, (FK) observation_spec_loinc_code)
+>
+>**observation_spec**(<ins>loinc_code</ins>, unit, reference_range_low, reference_range_high)
+>
+>**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name, (FK) role_name)
+>
+>**role**(<ins>name</ins>, description)
+>
+>**patient**((FK) <ins>user.email</ins>, UNIQUE identifier)
+>
+>**practitioner_to_patient**((FK) <ins>practitioner.qualification_identifier</ins>, (FK) <ins>patient.identifier</ins>, status, requested_at, responded_at)
+>
+>**practitioner**((FK) <ins>user.email</ins>, UNIQUE qualification_identifier, active)
+>
+>**practitioner_registration**(<ins>request_no</ins>, status, requested_at, responded_at, (FK, nullable) reviewed_by_user_email, (FK) practitioner_qualification_identifier)
 
 ## 2nd Normal Form (2NF)
 
