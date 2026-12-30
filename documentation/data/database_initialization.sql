@@ -107,19 +107,19 @@ CREATE TABLE diagnostic_report (
                                        ON DELETE CASCADE
 );
 
--- 8. OBSERVATION_SPEC (LOINC base data and reference values)
+-- 8. OBSERVATION_SPEC (LOINC base data)
 CREATE TABLE observation_spec (
                                   loinc_code VARCHAR(50) PRIMARY KEY,
                                   display_name VARCHAR(255),
-                                  unit VARCHAR(30) NOT NULL,
-                                  reference_range_low NUMERIC(12, 4),
-                                  reference_range_high NUMERIC(12, 4)
+                                  unit VARCHAR(30) NOT NULL
 );
 
 -- 9. OBSERVATION (Unique laboratory values)
 CREATE TABLE observation (
                              id BIGSERIAL PRIMARY KEY,
                              value NUMERIC(12, 4) NOT NULL,
+                             reference_range_low NUMERIC(12, 4),
+                             reference_range_high NUMERIC(12, 4),
                              diagnostic_report_id BIGINT NOT NULL,
                              observation_spec_loinc_code VARCHAR(50) NOT NULL,
                              CONSTRAINT fk_observation_report FOREIGN KEY (diagnostic_report_id)

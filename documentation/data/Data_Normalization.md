@@ -11,11 +11,11 @@ Derived directly from [ER.drawio](ER.drawio).
 >
 >***diagnostic_report_has_observation***(<ins>diagnostic_report.id</ins>, <ins>observation.id</ins>)
 > 
->**observation**(<ins>id</ins>, value)
+>**observation**(<ins>id</ins>, value, reference_range_low, reference_range_high)
 >
 >***observation_has_observation_spec***(<ins>observation.id</ins>, <ins>observation_spec.loinc_code</ins>)
 >
->**observation_spec**(<ins>loinc_code</ins>, display_name, unit, reference_range_low, reference_range_high)
+>**observation_spec**(<ins>loinc_code</ins>, display_name, unit)
 >
 >**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name)
 >
@@ -46,9 +46,9 @@ Derived directly from [ER.drawio](ER.drawio).
 
 >**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective_at, uploaded_at, conclusion, (FK, not null) patient_identifier)
 >
->**observation**(<ins>id</ins>, value, (FK) diagnostic_report_id, (FK) observation_spec_loinc_code)
+>**observation**(<ins>id</ins>, reference_range_low, reference_range_high, value, (FK) diagnostic_report_id, (FK) observation_spec_loinc_code)
 >
->**observation_spec**(<ins>loinc_code</ins>, display_name, unit, reference_range_low, reference_range_high)
+>**observation_spec**(<ins>loinc_code</ins>, display_name, unit)
 >
 >**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name, (FK) role_name)
 >
