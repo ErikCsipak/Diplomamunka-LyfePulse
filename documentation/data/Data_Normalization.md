@@ -15,7 +15,7 @@ Derived directly from [ER.drawio](ER.drawio).
 >
 >***observation_has_observation_spec***(<ins>observation.id</ins>, <ins>observation_spec.loinc_code</ins>)
 >
->**observation_spec**(<ins>loinc_code</ins>, unit, reference_range_low, reference_range_high)
+>**observation_spec**(<ins>loinc_code</ins>, display_name, unit, reference_range_low, reference_range_high)
 >
 >**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name)
 >
@@ -48,7 +48,7 @@ Derived directly from [ER.drawio](ER.drawio).
 >
 >**observation**(<ins>id</ins>, value, (FK) diagnostic_report_id, (FK) observation_spec_loinc_code)
 >
->**observation_spec**(<ins>loinc_code</ins>, unit, reference_range_low, reference_range_high)
+>**observation_spec**(<ins>loinc_code</ins>, display_name, unit, reference_range_low, reference_range_high)
 >
 >**user**(<ins>email</ins>, UNIQUE (auth_provider, provider_subject), birth_date, gender, country, district, city, line, postal_code, family_name, given_name, (FK) role_name)
 >

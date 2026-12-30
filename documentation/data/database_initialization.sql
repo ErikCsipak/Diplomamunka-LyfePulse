@@ -110,6 +110,7 @@ CREATE TABLE diagnostic_report (
 -- 8. OBSERVATION_SPEC (LOINC base data and reference values)
 CREATE TABLE observation_spec (
                                   loinc_code VARCHAR(50) PRIMARY KEY,
+                                  display_name VARCHAR(255),
                                   unit VARCHAR(30) NOT NULL,
                                   reference_range_low NUMERIC(12, 4),
                                   reference_range_high NUMERIC(12, 4)
