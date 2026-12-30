@@ -28,63 +28,29 @@ constraint and seeds one row for each role, including its description.
 ### Observation specifications
 
 `observation_spec` is a catalog keyed by a LOINC code. Each row contains a
-unit and optional lower and upper reference-range values. Individual
-observations refer to a catalog entry rather than repeating the code and unit.
+unit and its display name. Individual observations refer to a catalog entry 
+rather than repeating the code and unit.
 
-**To confirm:** Are reference ranges global defaults, or do they vary by
-patient characteristics, laboratory, or specimen? How are units and reference
-ranges reviewed and updated?
+LOINC codes were selected from the [LOINC database](https://loinc.org/) to cover the most common blood tests (CBC panel). To support selection, I used the [extract.py](Loinc_2.83/extract.py) script producing [CBC_specs.csv](Loinc_2.83/CBC_specs.csv), which was used to seed the `observation_spec` table. Seeding is done in the database initialization SQL script.
+
+**Reference ranges are stored to each `Observation` record, based on the actual laboratory report.**
 
 ## 2. Tables
 
-The descriptions below follow `database_initialization.sql`.
+| Table                       | Purpose                                                                                                                                                                                                                                                                |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `role`                      | Role lookup table, for authorization.                                                                                                                                                                                                                                  |
+| `user`                      | Account and common profile data. `(auth_provider, provider_subject)` is unique and serves as an identifier of the authentication method. The table itself derives common fields from `FHIR Patient` and `FHIR Practitioner`.                                           |
+| `patient`                   | `FHIR Patient` profile linked to a user.`identifier` is the medical identifier (in HU -> TAJ-szám) required and unique.                                                                                                                                                |
+| `practitioner`              | `FHIR Practitioner` profile linked to a user. `qualification_identifier` is the medical license identifier and is required and unique; `active` defaults to `FALSE`, since admins need to accept practitioner registration requests.                                   |
+| `practitioner_registration` | Registration/approval request for a practitioner. The status defaults to `PENDING`. A reviewer user (admin) can approve or reject.                                                                                                                                     |
+| `practitioner_to_patient`   | Association/request between one practitioner and one patient. The practitioner and patient identifiers form a composite PK; status defaults to `PENDING`.                                                                                                              |
+| `diagnostic_report`         | A patient's diagnostic report. CBC panel, so `code` defaults to `CBC`. In addition `code` might be redundant in this system, but is required for identification of the type of data stored in this system, if it'd come to migrating data to other FHIR-based systems. |
+| `observation_spec`          | Catalog of observation codes. `loinc_code` is the PK.                                                                                                                                                                                                                  |
+| `observation`               | A numeric result belonging to one report and one observation specification.                                                                                                                                                                                            |
+Meanings of the different attributes and fields can be deduced from the FHIR specifications of the entities, found at [fhir](../fhir).
 
-| Table | Purpose and key fields |
-|---|---|
-| `role` | Role lookup. `name` is the PK; `description` is nullable. |
-| `user` | Account and common profile data. `email` is the PK; `(auth_provider, provider_subject)` is unique. `role_name` is a required FK to `role.name`. |
-| `patient` | Patient profile linked to a user. `user_email` is both PK and FK to `user.email`; `identifier` is required and unique. |
-| `practitioner` | Practitioner profile linked to a user. `user_email` is both PK and FK to `user.email`; `qualification_identifier` is required and unique; `active` defaults to `FALSE`. |
-| `practitioner_registration` | Registration/approval request for a practitioner. `request_no` is a generated PK; the status defaults to `PENDING`; a reviewer user and response time are optional. |
-| `practitioner_to_patient` | Association/request between one practitioner and one patient. The practitioner and patient identifiers form a composite PK; status defaults to `PENDING`. |
-| `diagnostic_report` | A patient's diagnostic report. `id` is a generated PK; the patient identifier is required; `code` defaults to `CBC`. |
-| `observation_spec` | Catalog of observation codes, units, and optional reference bounds. `loinc_code` is the PK. |
-| `observation` | A numeric result belonging to one report and one observation specification. `id` is a generated PK; `value`, report ID, and LOINC code are required. |
-
-### User profile fields
-
-The `user` table contains:
-
-- Authentication identity: `auth_provider`, `provider_subject`
-- Demographic fields: `birth_date`, `gender`
-- Address fields: `country`, `district`, `city`, `line`, `postal_code`
-- Name fields: `family_name`, `given_name`
-- Required role reference: `role_name`
-
-Only `email`, `auth_provider`, `provider_subject`, and `role_name` are
-`NOT NULL` in the SQL definition. The profile fields listed above are nullable.
-The email is the primary key, and the provider/subject pair is separately
-unique.
-
-**To confirm:** The SQL comment mentions Google OAuth, but `auth_provider` is
-stored as data and is not constrained to Google. Document the supported
-providers and whether email can change without changing account identity.
-
-### Report and result fields
-
-- `diagnostic_report.status` is required, but its allowed values are not
-  constrained in SQL.
-- `category`, `effective_at`, and `conclusion` are nullable.
-- `uploaded_at` is required and defaults to the current timestamp.
-- `observation.value` is a required `NUMERIC(12, 4)`.
-- `observation_spec.unit` is required. Its reference-range values are nullable
-  `NUMERIC(12, 4)` columns.
-
-**To confirm:** Record the supported report status values, the meaning of each
-report field, and whether `effective_at` represents collection time,
-measurement time, or another clinically relevant time.
-
-## 4. Relationships and cardinality
+## 3. Relationships and cardinality
 
 Cardinality here describes what the current keys and foreign keys allow.
 

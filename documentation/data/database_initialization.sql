@@ -94,9 +94,10 @@ CREATE TABLE practitioner_to_patient (
 -- 7. DIAGNOSTIC_REPORT (FHIR CBC report)
 CREATE TABLE diagnostic_report (
                                    id BIGSERIAL PRIMARY KEY,
-                                   status VARCHAR(30) NOT NULL,
+                                   status VARCHAR(30) NOT NULL DEFAULT 'registered'
+                                       CHECK (status IN ('registered', 'modified', 'cancelled')),
                                    category VARCHAR(50),
-                                   code VARCHAR(10) NOT NULL DEFAULT 'CBC',
+                                   code VARCHAR(10) NOT NULL DEFAULT '58410-2', -- is a LOINC code for CBC
                                    effective_at TIMESTAMPTZ,
                                    uploaded_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
                                    conclusion TEXT,
@@ -113,6 +114,25 @@ CREATE TABLE observation_spec (
                                   display_name VARCHAR(255),
                                   unit VARCHAR(30) NOT NULL
 );
+
+-- Seed CBC LOINC definitions into observation_spec
+INSERT INTO observation_spec (loinc_code, unit, display_name)
+VALUES
+    ('718-7', 'g/dL', 'Hemoglobin (Bld) [Mass/Vol]'),
+    ('789-8', '10*6/uL', 'RBC Auto (Bld) [#/Vol]'),
+    ('4544-3', '%', 'Hematocrit Auto (Bld) [Volume fraction]'),
+    ('6690-2', '10*3/uL', 'WBC Auto (Bld) [#/Vol]'),
+    ('777-3', '10*3/uL', 'Platelets Auto (Bld) [#/Vol]'),
+    ('787-2', 'fL', 'MCV Auto (RBC) [Entitic mean vol]'),
+    ('785-6', 'pg', 'MCH Auto (RBC) [Entitic mass]'),
+    ('786-4', 'g/dL', 'MCHC Auto (RBC) [Entitic Mass/Vol]'),
+    ('788-0', '%', 'Erythrocyte Auto (Bld) [DistWidth]'),
+    ('32207-3', 'fL', 'Platelet distribution width Auto (Bld) [Entitic vol]'),
+    ('32623-1', 'fL', 'Platelet Auto (Bld) [Entitic mean vol]')
+ON CONFLICT (loinc_code) DO UPDATE
+    SET
+        unit = EXCLUDED.unit,
+        display_name = EXCLUDED.display_name;
 
 -- 9. OBSERVATION (Unique laboratory values)
 CREATE TABLE observation (

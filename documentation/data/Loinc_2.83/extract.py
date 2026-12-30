@@ -13,24 +13,8 @@ cbc_codes = [
     "785-6",   # MCH
     "786-4",   # MCHC
     "788-0",   # RDW (%)
-    "32623-1", # MPV
-    # Differenciál-vérkép (%)
-    "770-8",   # Neutrophils %
-    "736-9",   # Lymphocytes %
-    "5905-5",  # Monocytes %
-    "713-8",   # Eosinophils %
-    "706-2",   # Basophils %
-    "17788-1", # LUC % (Large unstained cells/Leukocytes Auto)
-    # Differenciál-vérkép abszolút (#/volume)
-    "751-8",   # Neutrophils abs
-    "731-0",   # Lymphocytes abs
-    "742-7",   # Monocytes abs
-    "711-2",   # Eosinophils abs
-    "704-7",   # Basophils abs
-    "17789-9", # LUC abs (Large unstained cells Auto)
-    # Szorosan kapcsolódó hematológiai paraméterek
-    "17849-1", # Reticulocytes/Erythrocytes Auto (%)
-    "14196-0", # Reticulocytes abs
+    "32207-3", # Platelet distribution width [Entitic volume]
+    "32623-1" # Platelet [Entitic mean volume]
 ]
 
 sub = df[(df["STATUS"] == "ACTIVE") & (df["LOINC_NUM"].isin(cbc_codes))].copy()

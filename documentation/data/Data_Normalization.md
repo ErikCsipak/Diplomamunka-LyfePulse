@@ -7,7 +7,7 @@ It involves structuring the data in such a way that it can be easily accessed an
 
 Derived directly from [ER.drawio](ER.drawio).
 
->**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective_at, uploaded_at, conclusion)
+>**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective, uploaded_at, conclusion)
 >
 >***diagnostic_report_has_observation***(<ins>diagnostic_report.id</ins>, <ins>observation.id</ins>)
 > 
@@ -44,7 +44,7 @@ Derived directly from [ER.drawio](ER.drawio).
 - Every table has a primary key (PK).
 - All attributes are atomic (indivisible) values — meaning there are no repeating groups, lists, or nested records within a single cell.
 
->**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective_at, uploaded_at, conclusion, (FK, not null) patient_identifier)
+>**diagnostic_report**(<ins>id</ins>, status, category, code (CBC), effective, uploaded_at, conclusion, (FK, not null) patient_identifier)
 >
 >**observation**(<ins>id</ins>, reference_range_low, reference_range_high, value, (FK) diagnostic_report_id, (FK) observation_spec_loinc_code)
 >

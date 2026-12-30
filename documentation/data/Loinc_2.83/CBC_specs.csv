@@ -1,25 +1,12 @@
-loinc_code,display_name,unit
-718-7,Hemoglobin (Bld) [Mass/Vol],g/dL
-789-8,RBC Auto (Bld) [#/Vol],10*6/uL
-4544-3,Hematocrit Auto (Bld) [Volume fraction],%
-6690-2,WBC Auto (Bld) [#/Vol],10*3/uL
-777-3,Platelets Auto (Bld) [#/Vol],10*3/uL
-787-2,MCV Auto (RBC) [Entitic mean vol],fL
-785-6,MCH Auto (RBC) [Entitic mass],pg
-786-4,MCHC Auto (RBC) [Entitic Mass/Vol],g/dL
-788-0,Erythrocyte Auto (Bld) [DistWidth],%
-32623-1,Platelet Auto (Bld) [Entitic mean vol],fL
-770-8,Neutrophils/Leukocytes Auto (Bld),%
-736-9,Lymphocytes/Leukocytes Auto (Bld),%
-5905-5,Monocytes/Leukocytes Auto (Bld),%
-713-8,Eosinophils/Leukocytes Auto (Bld),%
-706-2,Basophils/Leukocytes Auto (Bld),%
-17788-1,Large unstained cells/Leukocytes Auto (Bld),%
-751-8,Neutrophils Auto (Bld) [#/Vol],10*3/uL
-731-0,Lymphocytes Auto (Bld) [#/Vol],10*3/uL
-742-7,Monocytes Auto (Bld) [#/Vol],10*3/uL
-711-2,Eosinophils Auto (Bld) [#/Vol],10*3/uL
-704-7,Basophils Auto (Bld) [#/Vol],10*3/uL
-17789-9,Large unstained cells Auto (Bld) [#/Vol],10*3/uL
-17849-1,Reticulocytes/Erythrocytes Auto (Bld),%
-14196-0,Reticulocytes (Bld) [#/Vol],10*3/uL
+loinc_code,unit,display_name
+718-7,g/dL,Hemoglobin (Bld) [Mass/Vol]
+789-8,10*6/uL,RBC Auto (Bld) [#/Vol]
+4544-3,%,Hematocrit Auto (Bld) [Volume fraction]
+6690-2,10*3/uL,WBC Auto (Bld) [#/Vol]
+777-3,10*3/uL,Platelets Auto (Bld) [#/Vol]
+787-2,fL,MCV Auto (RBC) [Entitic mean vol]
+785-6,pg,MCH Auto (RBC) [Entitic mass]
+786-4,g/dL,MCHC Auto (RBC) [Entitic Mass/Vol]
+788-0,%,Erythrocyte Auto (Bld) [DistWidth]
+32207-3,fL,Platelet distribution width Auto (Bld) [Entitic vol]
+32623-1,fL,Platelet Auto (Bld) [Entitic mean vol]

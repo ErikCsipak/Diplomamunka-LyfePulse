@@ -1,4 +1,4 @@
-<mxfile host="drawio-plugin" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" modified="2026-12-30T14:31:51.026Z" etag="VZeYHifVbpNg7wCUg6-1" version="22.1.22" type="embed">
+<mxfile host="drawio-plugin" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" modified="2026-12-30T17:27:04.774Z" etag="208jFWjNJlZ4_R5hZ4hr" version="22.1.22" type="embed">
   <diagram name="Page-1" id="T9yGNJzIXAR5bBaHE01b">
     <mxGraphModel dx="1716" dy="941" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -177,7 +177,7 @@
         <mxCell id="34" value="value" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" parent="1" vertex="1">
           <mxGeometry x="-450" y="640" width="90" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="35" value="effective_at" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" parent="1" vertex="1">
+        <mxCell id="35" value="effective" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" parent="1" vertex="1">
           <mxGeometry x="-230" y="250" width="90" height="40" as="geometry" />
         </mxCell>
         <mxCell id="36" value="id" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontStyle=4" parent="1" vertex="1">
